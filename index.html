@@ -1,496 +1,985 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daniel Fenner</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
-      rel="stylesheet"
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" id="theme-color-meta" content="#FFFCF0" />
+    <title>danielfenner</title>
+    <meta
+      name="description"
+      content="Minimal links page for danielfenner's Twitch stream and socials."
     />
-    <link rel="stylesheet" href="reset.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <meta property="og:title" content="danielfenner" />
+    <meta
+      property="og:description"
+      content="Minimal links page for danielfenner's Twitch stream and socials."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./profile.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="./profile.jpg" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./profile.jpg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="./fonts/cal-sans-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="./fonts/inter-latin.woff2"
+      crossorigin
+    />
     <style>
-      :root {
-        --rosewater: #f5e0dc;
-        --flamingo: #f2cdcd;
-        --pink: #f5c2e7;
-        --mauve: #cba6f7;
-        --red: #f38ba8;
-        --maroon: #eba0ac;
-        --peach: #fab387;
-        --yellow: #f9e2af;
-        --green: #a6e3a1;
-        --teal: #94e2d5;
-        --sky: #89dceb;
-        --sapphire: #74c7ec;
-        --blue: #89b4fa;
-        --lavender: #b4befe;
-        --text: #cdd6f4;
-        --subtext1: #bac2de;
-        --subtext0: #a6adc8;
-        --overlay2: #9399b2;
-        --overlay1: #7f849c;
-        --overlay0: #6c7086;
-        --surface2: #585b70;
-        --surface1: #45475a;
-        --surface0: #313244;
-        --base: #1e1e2e;
-        --mantle: #181825;
-        --crust: #11111b;
+      @font-face {
+        font-family: "Cal Sans";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("./fonts/cal-sans-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+          U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
 
-      ::-webkit-scrollbar {
-        width: 8px;
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400 600;
+        font-display: swap;
+        src: url("./fonts/inter-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+          U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
-      ::-webkit-scrollbar-track {
-        background: var(--base);
+
+      :root {
+        color-scheme: light;
+
+        /* Flexoki Light Palette (stephango.com/flexoki) */
+        --fx-bg: #FFFCF0;
+        --fx-bg-2: #F2F0E5;
+        --fx-ui: #E6E4D9;
+        --fx-ui-2: #DAD8CE;
+        --fx-ui-3: #CECDC3;
+        --fx-tx-2: #6F6E69;
+        --fx-tx: #100F0F;
+
+        /* Flexoki 600 Accents (Light) */
+        --fx-re: #AF3029;
+        --fx-bl: #205EA6;
+        --fx-pu: #5E409D;
+        --fx-ma: #A02F6F;
+        --fx-cy: #24837B;
+
+        /* Paper texture & card elevation */
+        --paper-grain-opacity: 0.095;
+        --paper-blend: multiply;
+        --paper-filter: none;
+        --paper-vignette: rgba(218, 216, 206, 0.16);
+        --card-shadow: 0 1px 2px rgba(16, 15, 15, 0.03);
+        --card-shadow-hover: 0 4px 14px rgba(16, 15, 15, 0.06);
+        --selection-bg: rgba(32, 94, 166, 0.16);
       }
-      ::-webkit-scrollbar-thumb {
-        background: var(--surface1);
-        border-radius: 4px;
+
+      :root.dark {
+        color-scheme: dark;
+
+        /* Flexoki Dark Palette */
+        --fx-bg: #100F0F;
+        --fx-bg-2: #1C1B1A;
+        --fx-ui: #282726;
+        --fx-ui-2: #343331;
+        --fx-ui-3: #403E3C;
+        --fx-tx-2: #878580;
+        --fx-tx: #CECDC3;
+
+        /* Flexoki 400 Accents (Dark) */
+        --fx-re: #D14D41;
+        --fx-bl: #4385BE;
+        --fx-pu: #8B7EC8;
+        --fx-ma: #CE5D97;
+        --fx-cy: #3AA99F;
+
+        --paper-grain-opacity: 0.06;
+        --paper-blend: screen;
+        --paper-filter: invert(1);
+        --paper-vignette: rgba(0, 0, 0, 0.24);
+        --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        --card-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        --selection-bg: rgba(67, 133, 190, 0.28);
       }
-      ::-webkit-scrollbar-thumb:hover {
-        background: var(--overlay0);
+
+      @media (prefers-color-scheme: dark) {
+        :root:not(.light) {
+          color-scheme: dark;
+
+          --fx-bg: #100F0F;
+          --fx-bg-2: #1C1B1A;
+          --fx-ui: #282726;
+          --fx-ui-2: #343331;
+          --fx-ui-3: #403E3C;
+          --fx-tx-2: #878580;
+          --fx-tx: #CECDC3;
+
+          --fx-re: #D14D41;
+          --fx-bl: #4385BE;
+          --fx-pu: #8B7EC8;
+          --fx-ma: #CE5D97;
+          --fx-cy: #3AA99F;
+
+          --paper-grain-opacity: 0.06;
+          --paper-blend: screen;
+          --paper-filter: invert(1);
+          --paper-vignette: rgba(0, 0, 0, 0.24);
+          --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+          --card-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+          --selection-bg: rgba(67, 133, 190, 0.28);
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background-color: var(--fx-bg);
+        color: var(--fx-tx);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root.dark body {
+        letter-spacing: 0.005em;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not(.light) body {
+          letter-spacing: 0.005em;
+        }
+      }
+
+      ::selection {
+        background-color: var(--selection-bg);
+        color: var(--fx-tx);
+      }
+
+      :root.theme-transition body,
+      :root.theme-transition .avatar-frame,
+      :root.theme-transition .primary-card,
+      :root.theme-transition .secondary-card,
+      :root.theme-transition .primary-title,
+      :root.theme-transition .primary-url,
+      :root.theme-transition .secondary-title,
+      :root.theme-transition .primary-icon-well,
+      :root.theme-transition .secondary-icon,
+      :root.theme-transition .arrow-icon {
+        transition:
+          background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+          color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Full-viewport repeating paper grain */
+      .paper-texture {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      .paper-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 50% 35%,
+          transparent 50%,
+          var(--paper-vignette) 100%
+        );
+      }
+
+      .paper-grain {
+        position: absolute;
+        inset: 0;
+        background-image: url("./grain.webp");
+        background-repeat: repeat;
+        background-size: 200px 200px;
+        opacity: var(--paper-grain-opacity);
+        mix-blend-mode: var(--paper-blend);
+        filter: var(--paper-filter);
+      }
+
+      /* Layout */
+      .page {
+        position: relative;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 64px 20px;
+      }
+
+      .container {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      /* Header */
+      .profile-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+      }
+
+      .avatar-frame {
+        width: 96px;
+        height: 96px;
+        border-radius: 9999px;
+        background-color: var(--fx-bg-2);
+        border: 1px solid var(--fx-ui-2);
+        overflow: hidden;
+        box-shadow: inset 0 1px 3px rgba(16, 15, 15, 0.06);
+      }
+
+      .avatar-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .profile-name {
+        margin: 0;
+        font-family: "Cal Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: clamp(1.85rem, 3vw, 2.25rem);
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+        color: var(--fx-tx);
+        text-wrap: balance;
+      }
+
+      /* Primary Links */
+      .primary-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .primary-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 68px;
+        padding: 15px 22px;
+        border-radius: 28px;
+        background-color: var(--fx-bg-2);
+        border: 1px solid var(--fx-ui);
+        box-shadow: var(--card-shadow);
+        text-decoration: none;
+        color: inherit;
+        transition:
+          transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .primary-card:hover {
+        border-color: var(--fx-ui-3);
+        border-color: color-mix(in srgb, var(--fx-ui-3) 72%, var(--card-accent));
+        box-shadow: var(--card-shadow-hover);
+        transform: translateY(-1px);
+      }
+
+      .primary-card:active {
+        box-shadow: var(--card-shadow);
+        transform: translateY(1px) scale(0.994);
+      }
+
+      .primary-card-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .primary-icon-well {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: var(--fx-tx-2);
+        transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .primary-card-text {
+        min-width: 0;
+      }
+
+      .primary-title {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.375;
+        color: var(--fx-tx);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .primary-url {
+        display: block;
+        margin-top: 2px;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--fx-tx-2);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Secondary Links */
+      .secondary-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .secondary-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 52px;
+        padding: 14px 16px;
+        border-radius: 28px;
+        background-color: transparent;
+        border: 1px solid var(--fx-ui);
+        text-decoration: none;
+        color: inherit;
+        transition:
+          transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .secondary-card:hover {
+        background-color: var(--fx-bg-2);
+        border-color: var(--fx-ui-3);
+        border-color: color-mix(in srgb, var(--fx-ui-3) 72%, var(--card-accent));
+        transform: translateY(-1px);
+      }
+
+      .secondary-card:active {
+        transform: translateY(1px) scale(0.994);
+      }
+
+      .secondary-card-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .secondary-icon {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        color: var(--fx-tx-2);
+        transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .secondary-title {
+        font-size: 14.5px;
+        font-weight: 500;
+        color: var(--fx-tx);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Arrows & Focus */
+      .arrow-icon {
+        flex-shrink: 0;
+        color: var(--fx-tx-2);
+        transition:
+          transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .primary-card:hover .arrow-icon,
+      .secondary-card:hover .arrow-icon {
+        color: var(--fx-tx);
+        color: color-mix(in srgb, var(--fx-tx) 45%, var(--card-accent));
+        transform: translate(2px, -2px);
+      }
+
+      .primary-card:focus-visible,
+      .secondary-card:focus-visible {
+        outline: 2px solid var(--fx-bl);
+        outline-offset: 2px;
+      }
+
+      /* Platform hover accents */
+      [data-platform="youtube"] {
+        --card-accent: var(--fx-re);
+      }
+
+      [data-platform="twitch"] {
+        --card-accent: var(--fx-pu);
+      }
+
+      [data-platform="discord"] {
+        --card-accent: var(--fx-pu);
+      }
+
+      [data-platform="instagram"] {
+        --card-accent: var(--fx-ma);
+      }
+
+      [data-platform="tiktok"] {
+        --card-accent: var(--fx-cy);
+      }
+
+      [data-platform="twitter"] {
+        --card-accent: var(--fx-bl);
+      }
+
+      .primary-card:hover .primary-icon-well,
+      .secondary-card:hover .secondary-icon {
+        color: var(--card-accent);
+      }
+
+      /* Subtle paper-settle entry animation */
+      @keyframes settle-in {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .profile-header,
+      .primary-card,
+      .secondary-card {
+        animation: settle-in 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      }
+
+      .profile-header {
+        animation-delay: 0ms;
+      }
+
+      .primary-card:nth-child(1) {
+        animation-delay: 50ms;
+      }
+
+      .primary-card:nth-child(2) {
+        animation-delay: 95ms;
+      }
+
+      .secondary-card:nth-child(1) {
+        animation-delay: 135ms;
+      }
+
+      .secondary-card:nth-child(2) {
+        animation-delay: 155ms;
+      }
+
+      .secondary-card:nth-child(3) {
+        animation-delay: 175ms;
+      }
+
+      .secondary-card:nth-child(4) {
+        animation-delay: 195ms;
+      }
+
+      @media (min-width: 640px) {
+        .page {
+          padding: 80px 24px;
+        }
+
+        .secondary-card {
+          padding: 14px 20px;
+        }
+
+        .secondary-card-left {
+          gap: 12px;
+        }
+      }
+
+      @media (max-width: 359px) {
+        .secondary-links {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .profile-header,
+        .primary-card,
+        .secondary-card {
+          animation: none;
+        }
+
+        :root.theme-transition body,
+        :root.theme-transition .avatar-frame,
+        :root.theme-transition .primary-card,
+        :root.theme-transition .secondary-card,
+        :root.theme-transition .primary-title,
+        :root.theme-transition .primary-url,
+        :root.theme-transition .secondary-title,
+        :root.theme-transition .primary-icon-well,
+        :root.theme-transition .secondary-icon,
+        :root.theme-transition .arrow-icon,
+        .primary-card,
+        .secondary-card,
+        .primary-icon-well,
+        .secondary-icon,
+        .arrow-icon {
+          transition: none;
+          transform: none;
+        }
       }
     </style>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('danielfenner-theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.classList.add(saved);
+          }
+          var isDark =
+            saved === 'dark' ||
+            (saved !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) {
+            meta.setAttribute('content', isDark ? '#100F0F' : '#FFFCF0');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="selection:bg-mauve/30 selection:text-mauve">
-    <main>
-      <div id="hero">
-        <img
-          class="avatar"
-          alt="profile pic of daniel fenner"
-          src="img/profilepic.webp"
-        />
-        <h1>@danielfenner</h1>
-        <h5>Juno addict, peanut butter lover, nap enthusiast</h5>
-        <div class="buttonlist">
-          <a href="https://www.twitch.tv/danielfenner" class="link-prominent">
-            <span>Twitch</span>
-            <svg
-              width="24px"
-              height="24px"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              fill="none"
-              color="currentColor"
-            >
-              <path
-                d="M11 8.5L9.8 9L2.35172 12.3856C2.13752 12.4829 2 12.6965 2 12.9318V13.0682C2 13.3035 2.13752 13.5171 2.35172 13.6144L11.1724 17.6238C11.6982 17.8628 12.3018 17.8628 12.8276 17.6238L21.6483 13.6144C21.8625 13.5171 22 13.3035 22 13.0682V12.9318C22 12.6965 21.8625 12.4829 21.6483 12.3856L14.2 9L13 8.5"
-                stroke="currentColor"
-                stroke-width="1.5"
-              ></path>
-              <path
-                d="M22 13V17.112C22 17.3482 21.8615 17.5623 21.6462 17.6592L12.8207 21.6307C12.2988 21.8655 11.7012 21.8655 11.1793 21.6307L2.35378 17.6592C2.13847 17.5623 2 17.3482 2 17.112V13"
-                stroke="currentColor"
-                stroke-width="1.5"
-              ></path>
-              <path
-                d="M12 8C10.3431 8 9 6.65685 9 5C9 3.34315 10.3431 2 12 2C13.6569 2 15 3.34315 15 5C15 6.65685 13.6569 8 12 8Z"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-              <path
-                d="M11 8V13C11 13.5523 11.4477 14 12 14V14C12.5523 14 13 13.5523 13 13V8"
-                stroke="currentColor"
-                stroke-width="1.5"
-              ></path>
-              <path
-                d="M16 13H17"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </svg>
-          </a>
-          <a href="https://www.youtube.com/danielfenner" class="link-prominent">
-            <span>YouTube</span>
-            <svg
-              width="24px"
-              height="24px"
-              stroke-width="1.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              color="currentColor"
-            >
-              <path
-                d="M14 12L10.5 14V10L14 12Z"
-                fill="currentColor"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-              <path
-                d="M2 12.7075V11.2924C2 8.39705 2 6.94939 2.90549 6.01792C3.81099 5.08645 5.23656 5.04613 8.08769 4.96549C9.43873 4.92728 10.8188 4.8999 12 4.8999C13.1812 4.8999 14.5613 4.92728 15.9123 4.96549C18.7634 5.04613 20.189 5.08645 21.0945 6.01792C22 6.94939 22 8.39705 22 11.2924V12.7075C22 15.6028 22 17.0505 21.0945 17.9819C20.189 18.9134 18.7635 18.9537 15.9124 19.0344C14.5613 19.0726 13.1812 19.1 12 19.1C10.8188 19.1 9.43867 19.0726 8.0876 19.0344C5.23651 18.9537 3.81097 18.9134 2.90548 17.9819C2 17.0505 2 15.6028 2 12.7075Z"
-                stroke="currentColor"
-                stroke-width="1.5"
-              ></path>
-            </svg>
-          </a>
-          <a href="https://www.tiktok.com/@danfenner">
-            <span>TikTok</span>
-            <svg
-              width="24px"
-              height="24px"
-              stroke-width="1.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              color="currentColor"
-            >
-              <path
-                d="M21 8V16C21 18.7614 18.7614 21 16 21H8C5.23858 21 3 18.7614 3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8Z"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-              <path
-                d="M10 12C8.34315 12 7 13.3431 7 15C7 16.6569 8.34315 18 10 18C11.6569 18 13 16.6569 13 15V6C13.3333 7 14.6 9 17 9"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </svg>
-          </a>
-          <a href="https://www.twitter.com/danielfenner">
-            <span>X</span>
-            <svg
-              width="24px"
-              height="24px"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              fill="none"
-              color="currentColor"
-            >
-              <path
-                d="M16.8198 20.7684L3.75317 3.96836C3.44664 3.57425 3.72749 3 4.22678 3H6.70655C6.8917 06649 3.08548 3 7.7.18016 3.23164L20.2468 20.0316C20.5534 20.4258 20.2725 21 19.7732 21H17.2935C17.1083 21 16.9335 20.9145 16.8198 20.7684Z"
-                stroke="currentColor"
-                stroke-width="1.5"
-              ></path>
-              <path
-                d="M20 3L4 21"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-              ></path>
-            </svg>
-          </a>
-          <a href="https://www.instagram.com/danielfenner">
-            <span>Instagram</span>
-            <svg
-              width="24px"
-              height="24px"
-              stroke-width="1.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              color="currentColor"
-            >
-              <path
-                d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-              <path
-                d="M3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8V16C21 18.7614 18.7614 21 16 21H8C5.23858 21 3 18.7614 3 16Z"
-                stroke="currentColor"
-                stroke-width="1.5"
-              ></path>
-              <path
-                d="M17.5 6.51L17.51 6.49889"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </svg>
-          </a>
-
-          <a href="https://www.discord.gg/danielfenner">
-            <span>Discord</span>
-            <svg
-              width="24px"
-              height="24px"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              fill="none"
-              color="currentColor"
-            >
-              <path
-                d="M5.5 16C10.5 18.5 13.5 18.5 18.5 16"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-              <path
-                d="M15.5 17.5L16.5 19.5C16.5 19.5 20.6713 18.1717 22 16C22 15 22.5301 7.85339 19 5.5C17.5 4.5 15 4 15 4L14 6H12"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-              <path
-                d="M8.52832 17.5L7.52832 19.5C7.52832 19.5 3.35699 18.1717 2.02832 16C2.02832 15 1.49823 7.85339 5.02832 5.5C6.52832 4.5 9.02832 4 9.02832 4L10.0283 6H12.0283"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-              <path
-                d="M8.5 14C7.67157 14 7 13.1046 7 12C7 10.8954 7.67157 10 8.5 10C9.32843 10 10 10.8954 10 12C10 13.1046 9.32843 14 8.5 14Z"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-              <path
-                d="M15.5 14C14.6716 14 14 13.1046 14 12C14 10.8954 14.6716 10 15.5 10C16.3284 10 17 10.8954 17 12C17 13.1046 16.3284 14 15.5 14Z"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </svg>
-          </a>
-        </div>
+  <body>
+    <div class="page">
+      <div class="paper-texture" aria-hidden="true" data-testid="paper-texture">
+        <div class="paper-vignette"></div>
+        <div class="paper-grain" data-testid="paper-grain-layer"></div>
       </div>
-    </main>
 
-    <section>
-      <div class="section-container">
-        <h2>
-          <svg
-            width="40px"
-            height="40px"
-            stroke-width="1.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            color="currentColor"
+      <main class="container">
+        <header class="profile-header">
+          <div class="avatar-frame" data-testid="profile-avatar-slot">
+            <picture>
+              <source srcset="./profile.avif" type="image/avif" />
+              <source srcset="./profile.webp" type="image/webp" />
+              <img
+                src="./profile.jpg"
+                alt="danielfenner"
+                width="96"
+                height="96"
+                fetchpriority="high"
+                decoding="async"
+                class="avatar-img"
+                referrerpolicy="no-referrer"
+              />
+            </picture>
+          </div>
+          <h1 class="profile-name">danielfenner</h1>
+        </header>
+
+        <section class="primary-links" aria-label="Primary links">
+          <a
+            href="https://www.youtube.com/danielfenner"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="primary-card"
+            data-platform="youtube"
           >
-            <path
-              d="M8 15.4V8.6C8 8.26863 8.26863 8 8.6 8H15.4C15.7314 8 16 8.26863 16 8.6V15.4C16 15.7314 15.7314 16 15.4 16H8.6C8.26863 16 8 15.7314 8 15.4Z"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M20 4.6V19.4C20 19.7314 19.7314 20 19.4 20H4.6C4.26863 20 4 19.7314 4 19.4V4.6C4 4.26863 4.26863 4 4.6 4H19.4C19.7314 4 20 4.26863 20 4.6Z"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M17 4V2"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M12 4V2"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M7 4V2"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M7 20V22"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M12 20V22"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M17 20V22"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M20 17H22"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M20 12H22"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M20 7H22"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M4 17H2"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M4 12H2"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="M4 7H2"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-          Gear/Setup
-        </h2>
-        <p>
-          My gear, setup and peripherals. These are affiliate links.
-        </p>
-        <div class="gear-section">
-          <div class="gear-box">
-            <div class="gear-box-title">
-              <h3>Computer</h3>
-              <svg
-                width="24px"
-                height="24px"
-                stroke-width="1.5"
-                viewBox="0 0 24 24"
-                fill="none"
-                color="currentColor"
-              >
-                <path
-                  d="M10 17.01L10.01 16.9989"
+            <div class="primary-card-left">
+              <div class="primary-icon-well">
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
                   stroke="currentColor"
-                  stroke-width="1.5"
+                  stroke-width="1.75"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                ></path>
-                <path
-                  d="M6 17.01L6.01 16.9989"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                ></path>
-                <path
-                  d="M2 13V20.4C2 20.7314 2.26863 21 2.6 21H21.4C21.7314 21 22 20.7314 22 20.4V13M2 13H22M2 13L4.87172 3.42759C4.94786 3.1738 5.18145 3 5.44642 3H18.5536C18.8185 3 19.0521 3.1738 19.1283 3.42759L22 13"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                ></path>
-              </svg>
+                  aria-hidden="true"
+                >
+                  <rect x="2.5" y="5" width="19" height="14" rx="4" />
+                  <polygon
+                    points="10,9.2 15.5,12 10,14.8"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+              </div>
+              <div class="primary-card-text">
+                <span class="primary-title">YouTube</span>
+                <span class="primary-url">youtube.com/danielfenner</span>
+              </div>
             </div>
-            <a href="https://amzn.to/48xFI7i">CPU - Ryzen 3700x</a>
-            <a href="https://amzn.to/3V185b1">GPU - GTX 3080</a>
-            <a href="https://amzn.to/48IURTk"
-              >Case - Fractal Design Meshify C</a
+            <svg
+              class="arrow-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
             >
-          </div>
-          <div class="gear-box">
-            <div class="gear-box-title">
-              <h3>Peripherals</h3>
-              <svg
-                width="24px"
-                height="24px"
-                stroke-width="1.5"
-                viewBox="0 0 24 24"
-                fill="none"
-                color="currentColor"
-              >
-                <path
-                  d="M12 2V2C16.4183 2 20 5.58172 20 10V14C20 18.4183 16.4183 22 12 22V22C7.58172 22 4 18.4183 4 14V10C4 5.58172 7.58172 2 12 2V2ZM12 2V9"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                ></path>
-              </svg>
-            </div>
-            <a href="https://amzn.to/3wHkPJO"
-              >Mouse - Razer Viper Wired</a
-            >
-            <a href="https://amzn.to/49WojGt"
-              >Keyboard - Keychron K3 Pro</a
-            >
-            <a href="https://amzn.to/49MZFrQ"
-              >Mousepad - Artisan Hien</a
-            >
-          </div>
-          <div class="gear-box">
-            <div class="gear-box-title">
-              <h3>Audio/Other</h3>
-              <svg
-                width="24px"
-                height="24px"
-                viewBox="0 0 24 24"
-                stroke-width="1.5"
-                fill="none"
-                color="currentColor"
-              >
-                <path
-                  d="M4 11.4998L3.51493 11.6211C2.62459 11.8437 2 12.6436 2 13.5614V15.4382C2 16.356 2.62459 17.1559 3.51493 17.3785L5.25448 17.8134C5.63317 17.9081 6 17.6217 6 17.2313V11.7683C6 11.3779 5.63317 11.0915 5.25448 11.1862L4 11.4998ZM4 11.4998V11C4 6.58172 7.58172 3 12 3C16.4183 3 20 6.58172 20 11V11.4998M20 11.4998L20.4851 11.6211C21.3754 11.8437 22 12.6436 22 13.5614V15.4382C22 16.356 21.3754 17.1559 20.4851 17.3785L20 17.4998M20 11.4998L18.7455 11.1862C18.3668 11.0915 18 11.3779 18 11.7683V17.2313C18 17.6217 18.3668 17.9081 18.7455 17.8134L20 17.4998M15 20.5H18C19.1046 20.5 20 19.6046 20 18.5V18V17.4998M15 20.5C15 19.6716 14.3284 19 13.5 19H10.5C9.67157 19 9 19.6716 9 20.5C9 21.3284 9.67157 22 10.5 22H13.5C14.3284 22 15 21.3284 15 20.5Z"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                ></path>
-              </svg>
-            </div>
-            <a href="https://amzn.to/3uT8Yrs"
-              >Microphone - Rode Procaster</a
-            >
-            <a href="https://amzn.to/3Tjmo9k"
-              >Microphone Preamp & Processor - DBX 286X</a
-            >
-            <a href="https://amzn.to/49UlHZQ"
-              >Audio Interface - Presonus Studio 24c</a
-            >
-            <a href="https://amzn.to/431bhFq"
-              >Headphones - Beyerdynamic DT770Pro</a
-            >
-            <a href="https://amzn.to/42XbgCx"
-              >Headphones (Noise cancelling) - Sony XM5</a
-            >
-          </div>
-        </div>
-      </div>
-    </section>
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
 
-    <footer>
-      Site created by
-      <a href="https://www.twitter.com/danielfenner">Daniel Fenner</a>
-    </footer>
-    <script src="script.js"></script>
+          <a
+            href="https://www.twitch.tv/danielfenner"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="primary-card"
+            data-platform="twitch"
+          >
+            <div class="primary-card-left">
+              <div class="primary-icon-well">
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 2H3v16h5v4l4-4h5l4-4V2z" />
+                  <path d="M11 11V7" />
+                  <path d="M16 11V7" />
+                </svg>
+              </div>
+              <div class="primary-card-text">
+                <span class="primary-title">Twitch</span>
+                <span class="primary-url">twitch.tv/danielfenner</span>
+              </div>
+            </div>
+            <svg
+              class="arrow-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </section>
+
+        <section class="secondary-links" aria-label="Secondary links">
+          <a
+            href="https://www.discord.gg/danielfenner"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="secondary-card"
+            data-platform="discord"
+          >
+            <div class="secondary-card-left">
+              <span class="secondary-icon">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9.5 11.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                  <path
+                    d="M14.5 11.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                  <path d="M8.5 7.5c2.3-.5 4.7-.5 7 0" />
+                  <path d="M7 16.5c3.3 1 6.7 1 10 0" />
+                  <path
+                    d="M15.5 17c0 1 1.5 2 2 2 1.5 0 2.8-1.7 3.5-3.5.7-1.9.5-5.8-1.5-9.5-1.5-1-3-1.5-4.5-1.5l-1 2"
+                  />
+                  <path
+                    d="M8.5 17c0 1-1.5 2-2 2-1.5 0-2.8-1.7-3.5-3.5-.7-1.9-.5-5.8 1.5-9.5 1.5-1 3-1.5 4.5-1.5l1 2"
+                  />
+                </svg>
+              </span>
+              <span class="secondary-title">Discord</span>
+            </div>
+            <svg
+              class="arrow-icon"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+
+          <a
+            href="https://www.instagram.com/danielfenner"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="secondary-card"
+            data-platform="instagram"
+          >
+            <div class="secondary-card-left">
+              <span class="secondary-icon">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    r="0.8"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+              </span>
+              <span class="secondary-title">Instagram</span>
+            </div>
+            <svg
+              class="arrow-icon"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+
+          <a
+            href="https://tiktok.com/@danfenner"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="secondary-card"
+            data-platform="tiktok"
+          >
+            <div class="secondary-card-left">
+              <span class="secondary-icon">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                </svg>
+              </span>
+              <span class="secondary-title">TikTok</span>
+            </div>
+            <svg
+              class="arrow-icon"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+
+          <a
+            href="https://x.com/danielfenner"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="secondary-card"
+            data-platform="twitter"
+          >
+            <div class="secondary-card-left">
+              <span class="secondary-icon">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"
+                  />
+                </svg>
+              </span>
+              <span class="secondary-title">Twitter</span>
+            </div>
+            <svg
+              class="arrow-icon"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = 'danielfenner-theme';
+        var root = document.documentElement;
+        var media = window.matchMedia('(prefers-color-scheme: dark)');
+        var themeColorMeta = document.getElementById('theme-color-meta');
+        var transitionTimer;
+
+        function getCurrentTheme() {
+          if (root.classList.contains('dark')) return 'dark';
+          if (root.classList.contains('light')) return 'light';
+          return media.matches ? 'dark' : 'light';
+        }
+
+        function syncThemeColor(mode) {
+          if (themeColorMeta) {
+            themeColorMeta.setAttribute(
+              'content',
+              mode === 'dark' ? '#100F0F' : '#FFFCF0'
+            );
+          }
+        }
+
+        function applyTheme(mode) {
+          clearTimeout(transitionTimer);
+          root.classList.add('theme-transition');
+          root.classList.remove('light', 'dark');
+          root.classList.add(mode);
+          syncThemeColor(mode);
+          try {
+            localStorage.setItem(STORAGE_KEY, mode);
+          } catch (e) {}
+          transitionTimer = setTimeout(function () {
+            root.classList.remove('theme-transition');
+          }, 240);
+        }
+
+        syncThemeColor(getCurrentTheme());
+
+        if (media.addEventListener) {
+          media.addEventListener('change', function () {
+            if (!root.classList.contains('light') && !root.classList.contains('dark')) {
+              syncThemeColor(getCurrentTheme());
+            }
+          });
+        }
+
+        document.addEventListener('keydown', function (event) {
+          if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) {
+            return;
+          }
+          var target = event.target;
+          if (
+            target &&
+            (target.tagName === 'INPUT' ||
+              target.tagName === 'TEXTAREA' ||
+              target.tagName === 'SELECT' ||
+              target.isContentEditable)
+          ) {
+            return;
+          }
+          if (event.key.toLowerCase() === 'd') {
+            applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark');
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
