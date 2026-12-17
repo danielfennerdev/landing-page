@@ -16,23 +16,23 @@
       content="Minimal links page for danielfenner's Twitch stream and socials."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="./profile.jpg" />
+    <meta property="og:image" content="./public/profile.jpg" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:image" content="./profile.jpg" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
-    <link rel="apple-touch-icon" href="./profile.jpg" />
+    <meta name="twitter:image" content="./public/profile.jpg" />
+    <link rel="icon" type="image/png" href="./public/favicon.png" />
+    <link rel="apple-touch-icon" href="./public/profile.jpg" />
     <link
       rel="preload"
       as="font"
       type="font/woff2"
-      href="./fonts/cal-sans-latin.woff2"
+      href="./public/fonts/cal-sans-latin.woff2"
       crossorigin
     />
     <link
       rel="preload"
       as="font"
       type="font/woff2"
-      href="./fonts/inter-latin.woff2"
+      href="./public/fonts/inter-latin.woff2"
       crossorigin
     />
     <style>
@@ -41,7 +41,7 @@
         font-style: normal;
         font-weight: 400;
         font-display: swap;
-        src: url("./fonts/cal-sans-latin.woff2") format("woff2");
+        src: url("./public/fonts/cal-sans-latin.woff2") format("woff2");
         unicode-range:
           U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
           U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
@@ -53,7 +53,7 @@
         font-style: normal;
         font-weight: 400 600;
         font-display: swap;
-        src: url("./fonts/inter-latin.woff2") format("woff2");
+        src: url("./public/fonts/inter-latin.woff2") format("woff2");
         unicode-range:
           U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
           U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
@@ -217,7 +217,7 @@
       .paper-grain {
         position: absolute;
         inset: 0;
-        background-image: url("./grain.webp");
+        background-image: url("./public/grain.webp");
         background-repeat: repeat;
         background-size: 200px 200px;
         opacity: var(--paper-grain-opacity);
@@ -599,10 +599,10 @@
         <header class="profile-header">
           <div class="avatar-frame" data-testid="profile-avatar-slot">
             <picture>
-              <source srcset="./profile.avif" type="image/avif" />
-              <source srcset="./profile.webp" type="image/webp" />
+              <source srcset="./public/profile.avif" type="image/avif" />
+              <source srcset="./public/profile.webp" type="image/webp" />
               <img
-                src="./profile.jpg"
+                src="./public/profile.jpg"
                 alt="danielfenner"
                 width="96"
                 height="96"
